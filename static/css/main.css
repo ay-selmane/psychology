@@ -1,0 +1,35 @@
+/* ── Global ─────────────────────────────────────────── */
+body {
+  background-color: #f8f9fa;
+}
+
+/* ── Cards ──────────────────────────────────────────── */
+.card {
+  border-radius: 0.75rem;
+}
+
+/* ── Navbar brand ───────────────────────────────────── */
+.navbar-brand {
+  letter-spacing: 0.5px;
+}
+
+/* ── Avatar fallback circle ─────────────────────────── */
+.avatar-placeholder {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ── Flash messages ─────────────────────────────────── */
+.alert {
+  border-radius: 0.6rem;
+}
+
+/* ── Dashboard action cards hover ───────────────────── */
+.card:hover {
+  transition: box-shadow 0.2s ease;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1) !important;
+}
