@@ -7,6 +7,7 @@ from django.shortcuts import redirect
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('accounts/', include('accounts.urls', namespace='accounts')),
-    # Root redirect to login
-    path('', lambda request: redirect('accounts:login'), name='home'),
+    path('feed/', include('feed.urls', namespace='feed')),
+    # Root redirect to feed (public)
+    path('', lambda request: redirect('feed:feed_list'), name='home'),
 ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

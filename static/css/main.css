@@ -1,35 +1,331 @@
-/* ── Global ─────────────────────────────────────────── */
+/* ── Variables ───────────────────────────────────────── */
+:root {
+  --accent:       #5c6bc0;
+  --accent-dark:  #3949ab;
+  --accent-light: #eef0fb;
+  --green:        #16a34a;
+  --green-light:  #dcfce7;
+  --amber:        #d97706;
+  --amber-light:  #fef3c7;
+  --surface:      #ffffff;
+  --bg:           #f7f8fc;
+  --text:         #111827;
+  --muted:        #6b7280;
+  --border:       #e5e7eb;
+  --radius:       0.75rem;
+  --shadow-sm:    0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+  --shadow:       0 4px 16px rgba(0,0,0,0.07);
+}
+
+/* ── Base ────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
 body {
-  background-color: #f8f9fa;
+  font-family: 'Inter', system-ui, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  font-size: 0.9375rem;
+  -webkit-font-smoothing: antialiased;
 }
 
-/* ── Cards ──────────────────────────────────────────── */
-.card {
-  border-radius: 0.75rem;
+/* ── Navbar ──────────────────────────────────────────── */
+.app-navbar {
+  background: var(--surface) !important;
+  border-bottom: 1px solid var(--border);
+  height: 56px;
+}
+.app-navbar .navbar-brand {
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--text);
+  letter-spacing: -0.4px;
+  gap: 0.45rem;
+}
+.app-navbar .navbar-brand .brand-icon {
+  color: var(--accent);
+}
+.nav-link-custom {
+  color: var(--muted) !important;
+  font-weight: 500;
+  font-size: 0.875rem;
+  border-radius: 0.5rem;
+  padding: 0.35rem 0.7rem !important;
+  transition: background 0.15s, color 0.15s;
+}
+.nav-link-custom:hover, .nav-link-custom.active {
+  background: var(--accent-light);
+  color: var(--accent) !important;
+}
+.text-accent { color: var(--accent) !important; }
+
+/* ── Buttons ─────────────────────────────────────────── */
+.btn-accent {
+  background-color: var(--accent);
+  color: #fff !important;
+  border: none;
+  border-radius: 0.5rem;
+  font-weight: 500;
+  font-size: 0.875rem;
+  transition: background 0.15s, box-shadow 0.15s;
+}
+.btn-accent:hover {
+  background-color: var(--accent-dark);
+  box-shadow: 0 3px 10px rgba(92,107,192,0.35);
+}
+.btn-accent:disabled, .btn-accent.disabled {
+  opacity: 0.55;
+  pointer-events: none;
 }
 
-/* ── Navbar brand ───────────────────────────────────── */
-.navbar-brand {
-  letter-spacing: 0.5px;
+/* ── Navbar user pill ────────────────────────────────── */
+.user-pill {
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  transition: background 0.15s;
+  font-size: 0.875rem;
 }
-
-/* ── Avatar fallback circle ─────────────────────────── */
-.avatar-placeholder {
-  width: 60px;
-  height: 60px;
+.user-pill:hover { background: var(--bg); }
+.avatar-circle-sm {
   border-radius: 50%;
-  display: flex;
+  background: var(--accent-light);
+  color: var(--accent);
+  display: inline-flex;
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
 }
 
-/* ── Flash messages ─────────────────────────────────── */
-.alert {
+/* ── Cards ───────────────────────────────────────────── */
+.card {
+  background: var(--surface);
+  border-radius: var(--radius) !important;
+  border: 1px solid var(--border) !important;
+  box-shadow: var(--shadow-sm) !important;
+}
+
+/* ── Dashboard page header ───────────────────────────── */
+.dash-header {
+  padding: 2rem 0 1.25rem;
+  border-bottom: 2px solid var(--accent-light);
+  margin-bottom: 2rem;
+  position: relative;
+}
+.dash-header::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 48px;
+  height: 2px;
+  background: var(--accent);
+  border-radius: 999px;
+}
+.dash-header .dash-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--accent-light);
+  color: var(--accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  flex-shrink: 0;
+}
+.dash-header .dash-greeting {
+  font-size: 1.5rem;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  color: var(--text);
+  margin: 0;
+}
+.dash-header .dash-sub {
+  font-size: 0.875rem;
+  color: var(--muted);
+  margin: 0;
+}
+
+/* ── Action card icon box ────────────────────────────── */
+.icon-box {
+  width: 44px;
+  height: 44px;
   border-radius: 0.6rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  flex-shrink: 0;
+  margin-bottom: 1rem;
+}
+.icon-box-accent { background: var(--accent-light); color: var(--accent); }
+.icon-box-green  { background: var(--green-light);  color: var(--green);  }
+.icon-box-amber  { background: var(--amber-light);  color: var(--amber);  }
+
+/* ── Action cards — colored top border on hover ──────── */
+.card-action {
+  transition: box-shadow 0.2s, transform 0.2s, border-top-color 0.2s;
+  cursor: default;
+}
+.card-action:hover {
+  box-shadow: var(--shadow) !important;
+  transform: translateY(-2px);
+  border-top: 2px solid var(--accent) !important;
+}
+.card-action:has(.icon-box-green):hover  { border-top-color: var(--green) !important; }
+.card-action:has(.icon-box-amber):hover  { border-top-color: var(--amber) !important; }
+
+/* ── Profile summary card — accent left bar ──────────── */
+.card-profile {
+  border-left: 3px solid var(--accent) !important;
 }
 
-/* ── Dashboard action cards hover ───────────────────── */
-.card:hover {
-  transition: box-shadow 0.2s ease;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1) !important;
+/* ── Status chips ────────────────────────────────────── */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+.chip-accent { background: var(--accent-light); color: var(--accent); }
+.chip-green  { background: var(--green-light);  color: var(--green);  }
+.chip-muted  { background: #f3f4f6; color: var(--muted); }
+
+/* ── Section label ───────────────────────────────────── */
+.section-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  margin-bottom: 0.75rem;
+}
+
+/* ── Accent dot on feed/page headings ────────────────── */
+.page-heading-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  vertical-align: middle;
+  margin-right: 0.45rem;
+  margin-bottom: 3px;
+}
+
+/* ── Profile info row ────────────────────────────────── */
+.info-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+.info-row .info-label {
+  font-size: 0.78rem;
+  color: var(--muted);
+  font-weight: 500;
+}
+.info-row .info-value {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--text);
+}
+
+/* ── Dropdown ────────────────────────────────────────── */
+.dropdown-menu {
+  border-radius: var(--radius) !important;
+  border: 1px solid var(--border) !important;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.1) !important;
+  font-size: 0.875rem;
+  padding: 0.35rem;
+}
+.dropdown-item {
+  border-radius: 0.45rem;
+  padding: 0.45rem 0.75rem;
+  color: var(--text);
+  font-size: 0.875rem;
+}
+.dropdown-item:hover {
+  background: var(--accent-light);
+  color: var(--accent);
+}
+
+/* ── Tags / badges ───────────────────────────────────── */
+.tag-badge {
+  background: var(--accent-light);
+  color: var(--accent);
+  border: none !important;
+  font-weight: 500;
+  font-size: 0.775rem;
+  padding: 0.25em 0.65em;
+  border-radius: 999px;
+  display: inline-block;
+  text-decoration: none;
+  margin: 0 2px 2px 0;
+  transition: background 0.15s, color 0.15s;
+}
+.tag-badge:hover, .tag-badge.active {
+  background: var(--accent);
+  color: #fff;
+}
+
+/* ── Auth cards ──────────────────────────────────────── */
+.auth-card {
+  border-radius: var(--radius) !important;
+  border: 1px solid var(--border) !important;
+  box-shadow: var(--shadow-sm) !important;
+  background: var(--surface);
+}
+
+/* ── Footer ──────────────────────────────────────────── */
+.app-footer {
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+/* ── Alerts ──────────────────────────────────────────── */
+.alert {
+  border-radius: var(--radius) !important;
+  font-size: 0.9rem;
+}
+
+/* ── Post content ────────────────────────────────────── */
+.post-content {
+  font-size: 1rem;
+  line-height: 1.85;
+  color: #374151;
+}
+.post-content a { color: var(--accent); text-decoration: underline; }
+
+/* ── Form controls ───────────────────────────────────── */
+.form-control, .form-select {
+  border-color: var(--border);
+  border-radius: 0.5rem;
+  font-size: 0.9rem;
+}
+.form-control:focus, .form-select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(92,107,192,0.15);
+}
+.form-label { font-size: 0.875rem; font-weight: 500; }
+
+/* ── Feed post card image ────────────────────────────── */
+.post-card-img {
+  height: 180px;
+  object-fit: cover;
+  border-radius: calc(var(--radius) - 1px) calc(var(--radius) - 1px) 0 0;
+}
+
+/* ── Pagination ──────────────────────────────────────── */
+.page-link {
+  color: var(--accent);
+  border-radius: 0.4rem !important;
+  margin: 0 2px;
+  border: 1px solid var(--border);
+}
+.page-item.active .page-link {
+  background-color: var(--accent);
+  border-color: var(--accent);
 }

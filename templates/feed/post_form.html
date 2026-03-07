@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+{% block title %}{{ action }} Post — Psychologue{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-7">
+      <div class="auth-card" style="max-width:none">
+        <div class="card-body p-4">
+          <h2 class="h4 mb-4 fw-semibold" style="color:var(--text)">
+            <i class="bi bi-pencil-square me-2" style="color:var(--accent)"></i>{{ action }} Post
+          </h2>
+          <form method="post" enctype="multipart/form-data" novalidate>
+            {% csrf_token %}
+            {{ form|crispy }}
+            <div class="d-flex gap-2 mt-4">
+              <button type="submit" class="btn btn-accent">
+                <i class="bi bi-save me-1"></i> {{ action }}
+              </button>
+              {% if post %}
+                <a href="{% url 'feed:post_detail' post.pk %}" class="btn btn-outline-secondary">Cancel</a>
+              {% else %}
+                <a href="{% url 'feed:feed_list' %}" class="btn btn-outline-secondary">Cancel</a>
+              {% endif %}
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
