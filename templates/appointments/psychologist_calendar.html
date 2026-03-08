@@ -1,0 +1,323 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+{% block title %}My Schedule — Psychologue{% endblock %}
+{% block content %}
+<div class="container py-4">
+
+  <!-- Header -->
+  <div class="dash-header d-flex align-items-center gap-3 mb-4">
+    <div class="dash-avatar">
+      <i class="bi bi-calendar-week-fill"></i>
+    </div>
+    <div>
+      <p class="dash-greeting">My Schedule</p>
+      <p class="dash-sub">{{ month_name }}</p>
+    </div>
+    <div class="ms-auto d-flex gap-2">
+      <a href="?month={{ prev_month }}" class="btn btn-outline-secondary btn-sm px-3">
+        <i class="bi bi-chevron-left"></i> Prev
+      </a>
+      <a href="?month={{ next_month }}" class="btn btn-outline-secondary btn-sm px-3">
+        Next <i class="bi bi-chevron-right"></i>
+      </a>
+    </div>
+  </div>
+
+  <!-- Calendar grid -->
+  <div class="card card-profile mb-4">
+    <div class="card-body p-3">
+      <!-- Day headers -->
+      <div class="row g-0 text-center mb-1">
+        <div class="col" style="font-size:.75rem;font-weight:600;color:var(--accent);padding:.25rem 0;">Mon</div>
+        <div class="col" style="font-size:.75rem;font-weight:600;color:var(--accent);padding:.25rem 0;">Tue</div>
+        <div class="col" style="font-size:.75rem;font-weight:600;color:var(--accent);padding:.25rem 0;">Wed</div>
+        <div class="col" style="font-size:.75rem;font-weight:600;color:var(--accent);padding:.25rem 0;">Thu</div>
+        <div class="col" style="font-size:.75rem;font-weight:600;color:var(--accent);padding:.25rem 0;">Fri</div>
+        <div class="col" style="font-size:.75rem;font-weight:600;color:var(--accent);padding:.25rem 0;">Sat</div>
+        <div class="col" style="font-size:.75rem;font-weight:600;color:var(--accent);padding:.25rem 0;">Sun</div>
+      </div>
+      <!-- Weeks -->
+      {% for week in cal %}
+      <div class="row g-1 mb-1">
+        {% for day in week %}
+        <div class="col">
+          {% if day == 0 %}
+            <div style="min-height:56px;"></div>
+          {% else %}
+            {% with day_count=counts|default_if_none:0 %}
+            <button
+              type="button"
+              class="btn w-100 text-start p-2 rounded-3 day-cell
+                {% if day == today.day and month == today.month and year == today.year %}
+                  btn-accent
+                {% else %}
+                  btn-outline-secondary
+                {% endif %}"
+              data-date="{{ year }}-{% if month < 10 %}0{% endif %}{{ month }}-{% if day < 10 %}0{% endif %}{{ day }}"
+              data-bs-toggle="modal" data-bs-target="#dayModal"
+              style="min-height:56px;position:relative;border-color:var(--border);">
+              <span style="font-size:.85rem;font-weight:600;">{{ day }}</span>
+              {% for d, cnt in counts.items %}
+                {% if d == day %}
+                  <span class="badge rounded-pill position-absolute"
+                        style="top:4px;right:4px;background:var(--accent);font-size:.65rem;">
+                    {{ cnt }}
+                  </span>
+                {% endif %}
+              {% endfor %}
+            </button>
+            {% endwith %}
+          {% endif %}
+        </div>
+        {% endfor %}
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+
+</div>
+
+<!-- Day modal -->
+<div class="modal fade" id="dayModal" tabindex="-1" aria-labelledby="dayModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header" style="border-bottom:1px solid var(--border);">
+        <h5 class="modal-title fw-semibold" id="dayModalLabel" style="color:var(--text);">
+          <i class="bi bi-calendar-event me-2" style="color:var(--accent)"></i>
+          <span id="modalDateLabel">—</span>
+        </h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <!-- Tabs -->
+      <ul class="nav nav-tabs px-3 pt-2" id="dayTabs" role="tablist">
+        <li class="nav-item" role="presentation">
+          <button class="nav-link active" id="tab-appts-btn" data-bs-toggle="tab"
+                  data-bs-target="#tab-appts" type="button" role="tab">
+            <i class="bi bi-calendar-check me-1"></i> Appointments
+          </button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link" id="tab-add-btn" data-bs-toggle="tab"
+                  data-bs-target="#tab-add" type="button" role="tab">
+            <i class="bi bi-plus-circle me-1"></i> Schedule
+          </button>
+        </li>
+      </ul>
+
+      <div class="modal-body">
+        <div class="tab-content" id="dayTabsContent">
+
+          <!-- Appointments tab -->
+          <div class="tab-pane fade show active" id="tab-appts" role="tabpanel">
+            <div id="appts-loading" class="text-center text-muted py-4">
+              <div class="spinner-border spinner-border-sm" role="status"></div>
+              Loading…
+            </div>
+            <div id="appts-list" class="d-flex flex-column gap-2" style="display:none!important"></div>
+            <div id="appts-empty" class="text-center text-muted py-4" style="display:none">
+              <i class="bi bi-calendar-x fs-2 d-block mb-2"></i>
+              No appointments on this day.
+            </div>
+          </div>
+
+          <!-- Schedule tab -->
+          <div class="tab-pane fade" id="tab-add" role="tabpanel">
+            <form id="scheduleForm" class="row g-3 mt-1">
+              {% csrf_token %}
+              <div class="col-12">
+                <label class="form-label fw-semibold small">Student</label>
+                <select name="student_pk" class="form-select" required>
+                  <option value="">— Select student —</option>
+                  {% for s in students %}
+                  <option value="{{ s.pk }}">
+                    {% if s.student_profile.full_name %}{{ s.student_profile.full_name }}{% else %}{{ s.email }}{% endif %}
+                  </option>
+                  {% endfor %}
+                </select>
+              </div>
+              <div class="col-md-6">
+                <label class="form-label fw-semibold small">Time (optional)</label>
+                <input type="time" name="time" class="form-control">
+              </div>
+              <div class="col-12">
+                <label class="form-label fw-semibold small">Note (optional)</label>
+                <textarea name="note" class="form-control" rows="3"></textarea>
+              </div>
+              <div class="col-12">
+                <div id="scheduleAlert" class="alert d-none"></div>
+                <button type="submit" class="btn btn-accent px-4">
+                  <i class="bi bi-calendar-plus me-1"></i> Schedule Appointment
+                </button>
+              </div>
+            </form>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  (function () {
+    'use strict';
+
+    let currentDate = null;
+
+    // When a day cell is clicked
+    document.querySelectorAll('.day-cell').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        currentDate = this.dataset.date;
+        // Update modal title
+        const d = new Date(currentDate + 'T00:00:00');
+        document.getElementById('modalDateLabel').textContent =
+          d.toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+
+        // Reset tabs to Appointments
+        const apptTab = document.getElementById('tab-appts-btn');
+        bootstrap.Tab.getOrCreateInstance(apptTab).show();
+
+        loadDayAppointments(currentDate);
+      });
+    });
+
+    function loadDayAppointments(date) {
+      const loading = document.getElementById('appts-loading');
+      const list    = document.getElementById('appts-list');
+      const empty   = document.getElementById('appts-empty');
+
+      loading.style.display = '';
+      list.style.display = 'none';
+      empty.style.display = 'none';
+      list.innerHTML = '';
+
+      fetch(`/appointments/calendar/${date}/`)
+        .then(r => r.json())
+        .then(data => {
+          loading.style.display = 'none';
+          const appts = data.appointments;
+          if (!appts || appts.length === 0) {
+            empty.style.display = '';
+            return;
+          }
+          list.style.display = '';
+          appts.forEach(function (a) {
+            const statusClass = a.status === 'confirmed' ? 'chip-green' :
+                                a.status === 'cancelled' ? 'chip-muted' : 'chip-accent';
+            const statusLabel = a.status.charAt(0).toUpperCase() + a.status.slice(1);
+            const timeStr     = a.time || '—';
+
+            const card = document.createElement('div');
+            card.className = 'card mb-0';
+            card.innerHTML = `
+              <div class="card-body p-3 d-flex align-items-start justify-content-between gap-3 flex-wrap">
+                <div>
+                  <p class="fw-semibold mb-0 small" style="color:var(--text)">${a.student_name}</p>
+                  <p class="text-muted mb-1" style="font-size:.8rem">
+                    <i class="bi bi-clock me-1"></i>${timeStr}
+                    ${a.note ? `<span class="ms-2 text-muted">${a.note}</span>` : ''}
+                  </p>
+                  <span class="chip ${statusClass}">${statusLabel}</span>
+                </div>
+                <div class="d-flex gap-2">
+                  ${a.status === 'pending' ? `
+                    <button class="btn btn-sm btn-outline-secondary" onclick="confirmAppt(${a.id}, this)">
+                      <i class="bi bi-check-circle me-1"></i>Confirm
+                    </button>
+                    <button class="btn btn-sm btn-outline-danger" onclick="cancelAppt(${a.id}, this)">
+                      <i class="bi bi-x-circle me-1"></i>Cancel
+                    </button>
+                  ` : ''}
+                  ${a.status === 'confirmed' ? `
+                    <button class="btn btn-sm btn-outline-danger" onclick="cancelAppt(${a.id}, this)">
+                      <i class="bi bi-x-circle me-1"></i>Cancel
+                    </button>
+                  ` : ''}
+                </div>
+              </div>`;
+            list.appendChild(card);
+          });
+        })
+        .catch(function () {
+          loading.style.display = 'none';
+          empty.style.display = '';
+        });
+    }
+
+    // Confirm appointment
+    window.confirmAppt = function (id, btn) {
+      btn.disabled = true;
+      fetch(`/appointments/${id}/confirm/`, {
+        method: 'POST',
+        headers: { 'X-CSRFToken': getCookie('csrftoken') },
+      }).then(r => r.json()).then(function (d) {
+        if (d.status === 'ok') loadDayAppointments(currentDate);
+      });
+    };
+
+    // Cancel appointment (psychologist)
+    window.cancelAppt = function (id, btn) {
+      if (!confirm('Cancel this appointment?')) return;
+      btn.disabled = true;
+      fetch(`/appointments/${id}/cancel-psych/`, {
+        method: 'POST',
+        headers: { 'X-CSRFToken': getCookie('csrftoken') },
+      }).then(r => r.json()).then(function (d) {
+        if (d.status === 'ok') loadDayAppointments(currentDate);
+      });
+    };
+
+    // Schedule appointment from modal
+    document.getElementById('scheduleForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const alertDiv = document.getElementById('scheduleAlert');
+      alertDiv.className = 'alert d-none';
+
+      const student_pk = this.student_pk.value;
+      if (!student_pk) { return; }
+
+      const body = new FormData();
+      body.append('csrfmiddlewaretoken', getCookie('csrftoken'));
+      body.append('date', currentDate);
+      if (this.time.value) body.append('time', this.time.value);
+      if (this.note.value) body.append('note', this.note.value);
+
+      fetch(`/appointments/schedule/${student_pk}/`, {
+        method: 'POST',
+        body: body,
+      }).then(r => r.json()).then(function (d) {
+        if (d.status === 'ok') {
+          alertDiv.className = 'alert alert-success';
+          alertDiv.textContent = 'Appointment scheduled!';
+          // Reload appointment tab
+          loadDayAppointments(currentDate);
+          bootstrap.Tab.getOrCreateInstance(document.getElementById('tab-appts-btn')).show();
+        } else {
+          alertDiv.className = 'alert alert-danger';
+          alertDiv.textContent = JSON.stringify(d.errors);
+        }
+      }).catch(function () {
+        alertDiv.className = 'alert alert-danger';
+        alertDiv.textContent = 'An error occurred.';
+      });
+    });
+
+    function getCookie(name) {
+      let cookieValue = null;
+      if (document.cookie && document.cookie !== '') {
+        document.cookie.split(';').forEach(function (cookie) {
+          const c = cookie.trim();
+          if (c.startsWith(name + '=')) {
+            cookieValue = decodeURIComponent(c.substring(name.length + 1));
+          }
+        });
+      }
+      return cookieValue;
+    }
+  })();
+</script>
+{% endblock %}

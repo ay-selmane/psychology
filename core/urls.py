@@ -9,6 +9,7 @@ urlpatterns = [
     path('accounts/', include('accounts.urls', namespace='accounts')),
     path('feed/', include('feed.urls', namespace='feed')),
     path('helpdesk/', include('helpdesk.urls', namespace='helpdesk')),
+    path('appointments/', include('appointments.urls', namespace='appointments')),
     # Root redirect to feed (public)
     path('', lambda request: redirect('feed:feed_list'), name='home'),
 ] + static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)

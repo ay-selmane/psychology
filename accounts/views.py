@@ -89,19 +89,17 @@ def user_logout(request):
 def dashboard(request):
     user = request.user
     if user.is_student:
-        try:
-            profile = user.student_profile
-        except StudentProfile.DoesNotExist:
-            messages.error(request, 'Student profile not found. Please contact support.')
-            return redirect('accounts:login')
+        profile, _ = StudentProfile.objects.get_or_create(
+            user=user,
+            defaults={'full_name': user.email.split('@')[0]},
+        )
         return render(request, 'dashboard/student_dashboard.html', {'profile': profile})
 
     elif user.is_psychologist:
-        try:
-            profile = user.psychologist_profile
-        except PsychologistProfile.DoesNotExist:
-            messages.error(request, 'Psychologist profile not found. Please contact support.')
-            return redirect('accounts:login')
+        profile, _ = PsychologistProfile.objects.get_or_create(
+            user=user,
+            defaults={'full_name': user.email.split('@')[0]},
+        )
 
         from helpdesk.models import HelpRequest, Message
         from django.db.models import Count
