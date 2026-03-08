@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+{% block title %}Inbox — Psychologue{% endblock %}
+{% block content %}
+<div class="container py-4">
+
+  <div class="dash-header">
+    <p class="dash-greeting"><span class="page-heading-dot"></span>Inbox</p>
+    <p class="dash-sub">Student requests — open and in progress.</p>
+  </div>
+
+  {% if requests %}
+  <div class="d-flex flex-column gap-3">
+    {% for req in requests %}
+    <a href="{% url 'helpdesk:request_detail' req.pk %}" class="text-decoration-none">
+      <div class="card card-action">
+        <div class="card-body p-4 d-flex align-items-center gap-4">
+
+          <div class="flex-shrink-0">
+            {% if req.status == 'open' %}
+              <div class="icon-box icon-box-amber"><i class="bi bi-envelope"></i></div>
+            {% else %}
+              <div class="icon-box icon-box-green"><i class="bi bi-arrow-repeat"></i></div>
+            {% endif %}
+          </div>
+
+          <div class="flex-grow-1 min-w-0">
+            <div class="d-flex align-items-center gap-2 flex-wrap mb-1">
+              <span class="fw-semibold" style="color:var(--text)">{{ req.subject }}</span>
+              <span class="tag-badge">{{ req.get_category_display }}</span>
+              {% if not req.psychologist %}
+                <span class="chip chip-muted">Unassigned</span>
+              {% endif %}
+            </div>
+            <p class="text-muted small mb-0">
+              <i class="bi bi-person me-1"></i>{{ req.student.email }}
+              &nbsp;·&nbsp;{{ req.body|truncatewords:12 }}
+            </p>
+          </div>
+
+          <div class="flex-shrink-0 text-end d-none d-md-block">
+            {% if req.status == 'open' %}
+              <span class="chip chip-accent">Open</span>
+            {% else %}
+              <span class="chip chip-green">In Progress</span>
+            {% endif %}
+            <div class="text-muted small mt-1">{{ req.updated_at|date:"M d, Y" }}</div>
+          </div>
+
+          <i class="bi bi-chevron-right text-muted flex-shrink-0"></i>
+        </div>
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+
+  {% else %}
+  <div class="card mt-2">
+    <div class="card-body text-center py-5">
+      <div class="icon-box icon-box-green mx-auto mb-3"><i class="bi bi-inbox"></i></div>
+      <p class="fw-semibold mb-1" style="color:var(--text)">All clear</p>
+      <p class="text-muted small">No open requests at the moment.</p>
+    </div>
+  </div>
+  {% endif %}
+
+</div>
+{% endblock %}

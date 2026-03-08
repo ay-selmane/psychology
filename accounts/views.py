@@ -102,7 +102,34 @@ def dashboard(request):
         except PsychologistProfile.DoesNotExist:
             messages.error(request, 'Psychologist profile not found. Please contact support.')
             return redirect('accounts:login')
-        return render(request, 'dashboard/psychologist_dashboard.html', {'profile': profile})
+
+        from helpdesk.models import HelpRequest, Message
+        from django.db.models import Count
+        all_qs = HelpRequest.objects.filter(psychologist=user)
+        total         = all_qs.count()
+        total_closed  = all_qs.filter(status=HelpRequest.Status.CLOSED).count()
+        total_active  = all_qs.exclude(status=HelpRequest.Status.CLOSED).count()
+        total_msgs    = Message.objects.filter(request__psychologist=user).count()
+        close_rate    = round(total_closed / total * 100) if total else 0
+
+        by_category = list(
+            all_qs.values('category')
+                  .annotate(count=Count('id'))
+                  .order_by('-count')
+        )
+        cat_labels = dict(HelpRequest.Category.choices)
+        for row in by_category:
+            row['label'] = cat_labels.get(row['category'], row['category'])
+
+        return render(request, 'dashboard/psychologist_dashboard.html', {
+            'profile':        profile,
+            'total':          total,
+            'total_closed':   total_closed,
+            'total_active':   total_active,
+            'total_messages': total_msgs,
+            'close_rate':     close_rate,
+            'by_category':    by_category,
+        })
 
     # Admin users go to Django admin
     return redirect('/admin/')

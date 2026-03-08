@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+{% block title %}Request Help — Psychologue{% endblock %}
+{% block content %}
+<div class="container py-4">
+
+  <div class="dash-header">
+    <p class="dash-greeting">Request Help</p>
+    <p class="dash-sub">Your message is confidential and will be reviewed by a psychologist.</p>
+  </div>
+
+  <div class="row justify-content-center">
+    <div class="col-lg-7">
+      <div class="card card-profile">
+        <div class="card-body p-4">
+          <form method="post" novalidate>
+            {% csrf_token %}
+            {{ form|crispy }}
+            <div class="d-flex gap-2 mt-4 pt-3 border-top">
+              <button type="submit" class="btn btn-accent px-4">
+                <i class="bi bi-send me-1"></i> Submit Request
+              </button>
+              <a href="{% url 'helpdesk:my_requests' %}" class="btn btn-outline-secondary">Cancel</a>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+{% endblock %}

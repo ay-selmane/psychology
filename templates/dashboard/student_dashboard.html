@@ -37,7 +37,7 @@
           </div>
           <h6 class="fw-semibold mb-1">Request Help</h6>
           <p class="text-muted small mb-3">Send a message to a psychologist about what's on your mind.</p>
-          <span class="chip chip-muted"><i class="bi bi-clock"></i> Sprint 3</span>
+          <a href="{% url 'helpdesk:create_request' %}" class="btn btn-accent btn-sm px-3">Request Help →</a>
         </div>
       </div>
     </div>
@@ -64,6 +64,19 @@
           <h6 class="fw-semibold mb-1">Browse Feed</h6>
           <p class="text-muted small mb-3">Read posts and resources shared by psychologists.</p>
           <a href="{% url 'feed:feed_list' %}" class="btn btn-accent btn-sm px-3">Browse Feed →</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card card-action h-100">
+        <div class="card-body p-4">
+          <div class="icon-box icon-box-green">
+            <i class="bi bi-clock-history"></i>
+          </div>
+          <h6 class="fw-semibold mb-1">My History</h6>
+          <p class="text-muted small mb-3">Review your past closed consultations.</p>
+          <a href="{% url 'helpdesk:my_history' %}" class="btn btn-accent btn-sm px-3">View History →</a>
         </div>
       </div>
     </div>

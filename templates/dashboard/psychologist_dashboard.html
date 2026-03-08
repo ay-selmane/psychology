@@ -28,6 +28,91 @@
       {% endif %}
     </div>
   </div>
+<!-- ── Overview stats ──────────────────────────────────────────────────── -->
+  {% if total %}
+  <p class="section-label">Overview</p>
+  <div class="row g-3 mb-4">
+
+    <div class="col-6 col-md-3">
+      <div class="card border-0 shadow-sm text-center py-3">
+        <div class="card-body p-2">
+          <p class="h3 fw-bold mb-0" style="color:var(--accent);">{{ total }}</p>
+          <p class="text-muted small mb-0">Total Assigned</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-6 col-md-3">
+      <div class="card border-0 shadow-sm text-center py-3">
+        <div class="card-body p-2">
+          <p class="h3 fw-bold mb-0" style="color:var(--green);">{{ total_closed }}</p>
+          <p class="text-muted small mb-0">Closed</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-6 col-md-3">
+      <div class="card border-0 shadow-sm text-center py-3">
+        <div class="card-body p-2">
+          <p class="h3 fw-bold mb-0" style="color:var(--amber);">{{ total_active }}</p>
+          <p class="text-muted small mb-0">Active</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-6 col-md-3">
+      <div class="card border-0 shadow-sm text-center py-3">
+        <div class="card-body p-2">
+          <p class="h3 fw-bold mb-0" style="color:var(--text);">{{ total_messages }}</p>
+          <p class="text-muted small mb-0">Messages Exchanged</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="row g-3 mb-4">
+
+    <!-- Closure rate -->
+    <div class="col-md-6">
+      <div class="card border-0 shadow-sm h-100">
+        <div class="card-body p-4">
+          <p class="section-label mb-2">Closure Rate</p>
+          <div class="d-flex align-items-center gap-3 mb-2">
+            <div class="flex-grow-1">
+              <div class="progress" style="height:10px;border-radius:99px;background:var(--border);">
+                <div class="progress-bar" role="progressbar"
+                     style="width:{{ close_rate }}%;background:var(--accent);border-radius:99px;"
+                     aria-valuenow="{{ close_rate }}" aria-valuemin="0" aria-valuemax="100"></div>
+              </div>
+            </div>
+            <span class="fw-semibold" style="color:var(--accent);min-width:3rem;">{{ close_rate }}%</span>
+          </div>
+          <p class="text-muted small mb-0">{{ total_closed }} of {{ total }} requests successfully closed.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- By category -->
+    <div class="col-md-6">
+      <div class="card border-0 shadow-sm h-100">
+        <div class="card-body p-4">
+          <p class="section-label mb-2">Requests by Category</p>
+          {% for row in by_category %}
+            <div class="d-flex justify-content-between align-items-center mb-1">
+              <span class="small text-muted">{{ row.label }}</span>
+              <span class="badge rounded-pill"
+                    style="background:var(--accent-light);color:var(--accent);font-size:.7rem;">
+                {{ row.count }}
+              </span>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+
+  </div>
+  {% endif %}
 
   <!-- Actions row -->
   <p class="section-label">Quick Actions</p>
@@ -41,7 +126,7 @@
           </div>
           <h6 class="fw-semibold mb-1">Incoming Requests</h6>
           <p class="text-muted small mb-3">Review and respond to student help requests.</p>
-          <span class="chip chip-muted"><i class="bi bi-clock"></i> Sprint 3</span>
+          <a href="{% url 'helpdesk:inbox' %}" class="btn btn-accent btn-sm px-3">Open Inbox →</a>
         </div>
       </div>
     </div>
@@ -72,8 +157,22 @@
       </div>
     </div>
 
+    <div class="col-md-4">
+      <div class="card card-action h-100">
+        <div class="card-body p-4">
+          <div class="icon-box icon-box-green">
+            <i class="bi bi-clock-history"></i>
+          </div>
+          <h6 class="fw-semibold mb-1">Consultation History</h6>
+          <p class="text-muted small mb-3">Review all your previously closed consultations.</p>
+          <a href="{% url 'helpdesk:consultation_history' %}" class="btn btn-accent btn-sm px-3">View History →</a>
+        </div>
+      </div>
+    </div>
+
   </div>
 
+  
   <!-- Profile summary -->
   <p class="section-label">My Profile</p>
   <div class="card card-profile">

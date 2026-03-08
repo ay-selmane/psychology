@@ -21,6 +21,7 @@ INSTALLED_APPS = [
     # Local
     'accounts',
     'feed',
+    'helpdesk',
 ]
 
 MIDDLEWARE = [
@@ -46,6 +47,7 @@ TEMPLATES = [
                 'django.template.context_processors.request',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
+                'helpdesk.context_processors.notifications',
             ],
         },
     },

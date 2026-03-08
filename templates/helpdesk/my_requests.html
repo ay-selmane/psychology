@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+{% block title %}My Requests — Psychologue{% endblock %}
+{% block content %}
+<div class="container py-4">
+
+  <div class="dash-header d-flex align-items-end justify-content-between">
+    <div>
+      <p class="dash-greeting"><span class="page-heading-dot"></span>My Requests</p>
+      <p class="dash-sub">Track your help requests and conversations with psychologists.</p>
+    </div>
+    <a href="{% url 'helpdesk:create_request' %}" class="btn btn-accent px-3 mb-1">
+      <i class="bi bi-plus-lg me-1"></i> New Request
+    </a>
+  </div>
+
+  {% if requests %}
+  <div class="d-flex flex-column gap-3">
+    {% for req in requests %}
+    <a href="{% url 'helpdesk:request_detail' req.pk %}" class="text-decoration-none">
+      <div class="card card-action">
+        <div class="card-body p-4 d-flex align-items-center gap-4">
+
+          <!-- Status indicator -->
+          <div class="flex-shrink-0">
+            {% if req.status == 'open' %}
+              <div class="icon-box icon-box-accent"><i class="bi bi-envelope-open"></i></div>
+            {% elif req.status == 'in_progress' %}
+              <div class="icon-box icon-box-green"><i class="bi bi-arrow-repeat"></i></div>
+            {% else %}
+              <div class="icon-box" style="background:#f3f4f6;color:var(--muted)"><i class="bi bi-check2-circle"></i></div>
+            {% endif %}
+          </div>
+
+          <div class="flex-grow-1 min-w-0">
+            <div class="d-flex align-items-center gap-2 flex-wrap mb-1">
+              <span class="fw-semibold" style="color:var(--text)">{{ req.subject }}</span>
+              <span class="tag-badge">{{ req.get_category_display }}</span>
+            </div>
+            <p class="text-muted small mb-0">
+              {{ req.body|truncatewords:15 }}
+            </p>
+          </div>
+
+          <div class="flex-shrink-0 text-end d-none d-md-block">
+            {% if req.status == 'open' %}
+              <span class="chip chip-accent">Open</span>
+            {% elif req.status == 'in_progress' %}
+              <span class="chip chip-green">In Progress</span>
+            {% else %}
+              <span class="chip chip-muted">Closed</span>
+            {% endif %}
+            <div class="text-muted small mt-1">{{ req.updated_at|date:"M d, Y" }}</div>
+            {% with unread=req.messages.count %}
+              {% if unread %}<div class="text-muted small">{{ unread }} message{{ unread|pluralize }}</div>{% endif %}
+            {% endwith %}
+          </div>
+
+          <i class="bi bi-chevron-right text-muted flex-shrink-0"></i>
+        </div>
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+
+  {% else %}
+  <div class="card mt-2">
+    <div class="card-body text-center py-5">
+      <div class="icon-box icon-box-accent mx-auto mb-3"><i class="bi bi-chat-dots"></i></div>
+      <p class="fw-semibold mb-1" style="color:var(--text)">No requests yet</p>
+      <p class="text-muted small mb-4">When something's on your mind, you can reach out to a psychologist here.</p>
+      <a href="{% url 'helpdesk:create_request' %}" class="btn btn-accent px-4">
+        <i class="bi bi-plus-lg me-1"></i> Send Your First Request
+      </a>
+    </div>
+  </div>
+  {% endif %}
+
+</div>
+{% endblock %}
