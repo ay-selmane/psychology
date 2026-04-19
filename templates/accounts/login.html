@@ -1,7 +1,8 @@
 {% extends 'base.html' %}
 {% load crispy_forms_tags %}
+{% load i18n %}
 
-{% block title %}Login — Psychologue{% endblock %}
+{% block title %}{% trans "Login" %} - {% trans "Psychologue" %}{% endblock %}
 
 {% block content %}
 <div class="container py-5">
@@ -11,24 +12,24 @@
         <div class="card-body p-4">
           <div class="text-center mb-4">
             <i class="bi bi-heart-pulse-fill" style="font-size:2.5rem;color:var(--accent)"></i>
-            <h2 class="h4 mt-2 mb-0 fw-semibold" style="color:var(--text)">Welcome Back</h2>
-            <p class="text-muted small">Sign in to your account</p>
+            <h2 class="h4 mt-2 mb-0 fw-semibold" style="color:var(--text)">{% trans "Welcome Back" %}</h2>
+            <p class="text-muted small">{% trans "Sign in to your account" %}</p>
           </div>
           <form method="post" novalidate>
             {% csrf_token %}
             {{ form|crispy }}
             <div class="d-grid mt-3">
               <button type="submit" class="btn btn-accent">
-                <i class="bi bi-box-arrow-in-right me-1"></i> Login
+                <i class="bi bi-box-arrow-in-right me-1"></i> {% trans "Login" %}
               </button>
             </div>
           </form>
           <hr class="my-3">
           <p class="text-center text-muted small mb-1">
-            New student? <a href="{% url 'accounts:register_student' %}" style="color:var(--accent)">Register here</a>
+            {% trans "New student?" %} <a href="{% url 'accounts:register_student' %}" style="color:var(--accent)">{% trans "Register here" %}</a>
           </p>
           <p class="text-center text-muted small">
-            Are you a psychologist? <a href="{% url 'accounts:register_psychologist' %}" style="color:var(--accent)">Register here</a>
+            {% trans "Are you a psychologist?" %} <a href="{% url 'accounts:register_psychologist' %}" style="color:var(--accent)">{% trans "Register here" %}</a>
           </p>
         </div>
       </div>

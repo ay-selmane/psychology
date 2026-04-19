@@ -1,6 +1,7 @@
 {% extends 'base.html' %}
 {% load crispy_forms_tags %}
-{% block title %}My Schedule — Psychologue{% endblock %}
+{% load i18n %}
+{% block title %}{% trans "My Schedule" %} - {% trans "Psychologue" %}{% endblock %}
 {% block content %}
 <div class="container py-4">
 
@@ -10,15 +11,15 @@
       <i class="bi bi-calendar-week-fill"></i>
     </div>
     <div>
-      <p class="dash-greeting">My Schedule</p>
+      <p class="dash-greeting">{% trans "My Schedule" %}</p>
       <p class="dash-sub">{{ month_name }}</p>
     </div>
     <div class="ms-auto d-flex gap-2">
       <a href="?month={{ prev_month }}" class="btn btn-outline-secondary btn-sm px-3">
-        <i class="bi bi-chevron-left"></i> Prev
+        <i class="bi bi-chevron-left"></i> {% trans "Prev" %}
       </a>
       <a href="?month={{ next_month }}" class="btn btn-outline-secondary btn-sm px-3">
-        Next <i class="bi bi-chevron-right"></i>
+        {% trans "Next" %} <i class="bi bi-chevron-right"></i>
       </a>
     </div>
   </div>
@@ -28,13 +29,13 @@
     <div class="card-body p-3">
       <!-- Day headers -->
       <div class="row g-0 text-center mb-1">
-        <div class="col" style="font-size:.75rem;font-weight:600;color:var(--accent);padding:.25rem 0;">Mon</div>
-        <div class="col" style="font-size:.75rem;font-weight:600;color:var(--accent);padding:.25rem 0;">Tue</div>
-        <div class="col" style="font-size:.75rem;font-weight:600;color:var(--accent);padding:.25rem 0;">Wed</div>
-        <div class="col" style="font-size:.75rem;font-weight:600;color:var(--accent);padding:.25rem 0;">Thu</div>
-        <div class="col" style="font-size:.75rem;font-weight:600;color:var(--accent);padding:.25rem 0;">Fri</div>
-        <div class="col" style="font-size:.75rem;font-weight:600;color:var(--accent);padding:.25rem 0;">Sat</div>
-        <div class="col" style="font-size:.75rem;font-weight:600;color:var(--accent);padding:.25rem 0;">Sun</div>
+        <div class="col" style="font-size:.75rem;font-weight:600;color:var(--accent);padding:.25rem 0;">{% trans "Mon" %}</div>
+        <div class="col" style="font-size:.75rem;font-weight:600;color:var(--accent);padding:.25rem 0;">{% trans "Tue" %}</div>
+        <div class="col" style="font-size:.75rem;font-weight:600;color:var(--accent);padding:.25rem 0;">{% trans "Wed" %}</div>
+        <div class="col" style="font-size:.75rem;font-weight:600;color:var(--accent);padding:.25rem 0;">{% trans "Thu" %}</div>
+        <div class="col" style="font-size:.75rem;font-weight:600;color:var(--accent);padding:.25rem 0;">{% trans "Fri" %}</div>
+        <div class="col" style="font-size:.75rem;font-weight:600;color:var(--accent);padding:.25rem 0;">{% trans "Sat" %}</div>
+        <div class="col" style="font-size:.75rem;font-weight:600;color:var(--accent);padding:.25rem 0;">{% trans "Sun" %}</div>
       </div>
       <!-- Weeks -->
       {% for week in cal %}
@@ -94,13 +95,13 @@
         <li class="nav-item" role="presentation">
           <button class="nav-link active" id="tab-appts-btn" data-bs-toggle="tab"
                   data-bs-target="#tab-appts" type="button" role="tab">
-            <i class="bi bi-calendar-check me-1"></i> Appointments
+          <i class="bi bi-calendar-check me-1"></i> {% trans "Appointments" %}
           </button>
         </li>
         <li class="nav-item" role="presentation">
           <button class="nav-link" id="tab-add-btn" data-bs-toggle="tab"
                   data-bs-target="#tab-add" type="button" role="tab">
-            <i class="bi bi-plus-circle me-1"></i> Schedule
+          <i class="bi bi-plus-circle me-1"></i> {% trans "Schedule" %}
           </button>
         </li>
       </ul>
@@ -112,12 +113,12 @@
           <div class="tab-pane fade show active" id="tab-appts" role="tabpanel">
             <div id="appts-loading" class="text-center text-muted py-4">
               <div class="spinner-border spinner-border-sm" role="status"></div>
-              Loading…
+              {% trans "Loading..." %}
             </div>
             <div id="appts-list" class="d-flex flex-column gap-2" style="display:none!important"></div>
             <div id="appts-empty" class="text-center text-muted py-4" style="display:none">
               <i class="bi bi-calendar-x fs-2 d-block mb-2"></i>
-              No appointments on this day.
+              {% trans "No appointments on this day." %}
             </div>
           </div>
 
@@ -126,9 +127,9 @@
             <form id="scheduleForm" class="row g-3 mt-1">
               {% csrf_token %}
               <div class="col-12">
-                <label class="form-label fw-semibold small">Student</label>
+                <label class="form-label fw-semibold small">{% trans "Student" %}</label>
                 <select name="student_pk" class="form-select" required>
-                  <option value="">— Select student —</option>
+                  <option value="">{% trans "Select student" %}</option>
                   {% for s in students %}
                   <option value="{{ s.pk }}">
                     {% if s.student_profile.full_name %}{{ s.student_profile.full_name }}{% else %}{{ s.email }}{% endif %}
@@ -137,17 +138,17 @@
                 </select>
               </div>
               <div class="col-md-6">
-                <label class="form-label fw-semibold small">Time (optional)</label>
+                <label class="form-label fw-semibold small">{% trans "Time (optional)" %}</label>
                 <input type="time" name="time" class="form-control">
               </div>
               <div class="col-12">
-                <label class="form-label fw-semibold small">Note (optional)</label>
+                <label class="form-label fw-semibold small">{% trans "Note (optional)" %}</label>
                 <textarea name="note" class="form-control" rows="3"></textarea>
               </div>
               <div class="col-12">
                 <div id="scheduleAlert" class="alert d-none"></div>
                 <button type="submit" class="btn btn-accent px-4">
-                  <i class="bi bi-calendar-plus me-1"></i> Schedule Appointment
+                  <i class="bi bi-calendar-plus me-1"></i> {% trans "Schedule Appointment" %}
                 </button>
               </div>
             </form>
@@ -209,7 +210,7 @@
             const statusClass = a.status === 'confirmed' ? 'chip-green' :
                                 a.status === 'cancelled' ? 'chip-muted' : 'chip-accent';
             const statusLabel = a.status.charAt(0).toUpperCase() + a.status.slice(1);
-            const timeStr     = a.time || '—';
+            const timeStr     = a.time || '{% trans "N/A" %}';
 
             const card = document.createElement('div');
             card.className = 'card mb-0';
@@ -226,15 +227,15 @@
                 <div class="d-flex gap-2">
                   ${a.status === 'pending' ? `
                     <button class="btn btn-sm btn-outline-secondary" onclick="confirmAppt(${a.id}, this)">
-                      <i class="bi bi-check-circle me-1"></i>Confirm
+                      <i class="bi bi-check-circle me-1"></i>{% trans "Confirm" %}
                     </button>
                     <button class="btn btn-sm btn-outline-danger" onclick="cancelAppt(${a.id}, this)">
-                      <i class="bi bi-x-circle me-1"></i>Cancel
+                      <i class="bi bi-x-circle me-1"></i>{% trans "Cancel" %}
                     </button>
                   ` : ''}
                   ${a.status === 'confirmed' ? `
                     <button class="btn btn-sm btn-outline-danger" onclick="cancelAppt(${a.id}, this)">
-                      <i class="bi bi-x-circle me-1"></i>Cancel
+                      <i class="bi bi-x-circle me-1"></i>{% trans "Cancel" %}
                     </button>
                   ` : ''}
                 </div>
@@ -261,7 +262,7 @@
 
     // Cancel appointment (psychologist)
     window.cancelAppt = function (id, btn) {
-      if (!confirm('Cancel this appointment?')) return;
+      if (!confirm('{% trans "Cancel this appointment?" %}')) return;
       btn.disabled = true;
       fetch(`/appointments/${id}/cancel-psych/`, {
         method: 'POST',
@@ -292,7 +293,7 @@
       }).then(r => r.json()).then(function (d) {
         if (d.status === 'ok') {
           alertDiv.className = 'alert alert-success';
-          alertDiv.textContent = 'Appointment scheduled!';
+          alertDiv.textContent = '{% trans "Appointment scheduled!" %}';
           // Reload appointment tab
           loadDayAppointments(currentDate);
           bootstrap.Tab.getOrCreateInstance(document.getElementById('tab-appts-btn')).show();
@@ -302,7 +303,7 @@
         }
       }).catch(function () {
         alertDiv.className = 'alert alert-danger';
-        alertDiv.textContent = 'An error occurred.';
+        alertDiv.textContent = '{% trans "An error occurred." %}';
       });
     });
 

@@ -65,6 +65,26 @@ body {
 }
 .text-accent { color: var(--accent) !important; }
 
+.lang-switcher-form {
+  margin: 0;
+}
+
+.lang-switcher {
+  min-width: 104px;
+  height: 32px;
+  font-size: 0.8125rem;
+  border-radius: 999px;
+  padding: 0.2rem 1.9rem 0.2rem 0.7rem;
+  border-color: var(--border);
+  background-color: #fff;
+  color: var(--muted);
+}
+
+html[dir="rtl"] .page-heading-dot {
+  margin-right: 0;
+  margin-left: 0.45rem;
+}
+
 /* ── Buttons ─────────────────────────────────────────── */
 .btn-accent {
   background-color: var(--accent);

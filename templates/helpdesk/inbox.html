@@ -1,11 +1,12 @@
 {% extends 'base.html' %}
-{% block title %}Inbox — Psychologue{% endblock %}
+{% load i18n %}
+{% block title %}{% trans "Inbox" %} - {% trans "Psychologue" %}{% endblock %}
 {% block content %}
 <div class="container py-4">
 
   <div class="dash-header">
-    <p class="dash-greeting"><span class="page-heading-dot"></span>Inbox</p>
-    <p class="dash-sub">Student requests — open and in progress.</p>
+    <p class="dash-greeting"><span class="page-heading-dot"></span>{% trans "Inbox" %}</p>
+    <p class="dash-sub">{% trans "Student requests - open and in progress." %}</p>
   </div>
 
   {% if requests %}
@@ -28,7 +29,7 @@
               <span class="fw-semibold" style="color:var(--text)">{{ req.subject }}</span>
               <span class="tag-badge">{{ req.get_category_display }}</span>
               {% if not req.psychologist %}
-                <span class="chip chip-muted">Unassigned</span>
+                <span class="chip chip-muted">{% trans "Unassigned" %}</span>
               {% endif %}
             </div>
             <p class="text-muted small mb-0">
@@ -39,9 +40,9 @@
 
           <div class="flex-shrink-0 text-end d-none d-md-block">
             {% if req.status == 'open' %}
-              <span class="chip chip-accent">Open</span>
+              <span class="chip chip-accent">{% trans "Open" %}</span>
             {% else %}
-              <span class="chip chip-green">In Progress</span>
+              <span class="chip chip-green">{% trans "In Progress" %}</span>
             {% endif %}
             <div class="text-muted small mt-1">{{ req.updated_at|date:"M d, Y" }}</div>
           </div>
@@ -57,8 +58,8 @@
   <div class="card mt-2">
     <div class="card-body text-center py-5">
       <div class="icon-box icon-box-green mx-auto mb-3"><i class="bi bi-inbox"></i></div>
-      <p class="fw-semibold mb-1" style="color:var(--text)">All clear</p>
-      <p class="text-muted small">No open requests at the moment.</p>
+      <p class="fw-semibold mb-1" style="color:var(--text)">{% trans "All clear" %}</p>
+      <p class="text-muted small">{% trans "No open requests at the moment." %}</p>
     </div>
   </div>
   {% endif %}

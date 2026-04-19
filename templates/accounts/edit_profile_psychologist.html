@@ -1,6 +1,7 @@
 {% extends 'base.html' %}
 {% load crispy_forms_tags %}
-{% block title %}Edit Profile — Psychologue{% endblock %}
+{% load i18n %}
+{% block title %}{% trans "Edit Profile" %} - {% trans "Psychologue" %}{% endblock %}
 {% block content %}
 <div class="container py-5">
   <div class="row justify-content-center">
@@ -8,16 +9,16 @@
       <div class="auth-card" style="max-width:none">
         <div class="card-body p-4">
           <h2 class="h4 mb-4 fw-semibold" style="color:var(--text)">
-            <i class="bi bi-pencil-square me-2" style="color:var(--accent)"></i>Edit My Profile
+            <i class="bi bi-pencil-square me-2" style="color:var(--accent)"></i>{% trans "Edit My Profile" %}
           </h2>
           <form method="post" enctype="multipart/form-data" novalidate>
             {% csrf_token %}
             {{ form|crispy }}
             <div class="d-flex gap-2 mt-4">
               <button type="submit" class="btn btn-accent">
-                <i class="bi bi-save me-1"></i> Save Changes
+                <i class="bi bi-save me-1"></i> {% trans "Save Changes" %}
               </button>
-              <a href="{% url 'accounts:profile' %}" class="btn btn-outline-secondary">Cancel</a>
+              <a href="{% url 'accounts:profile' %}" class="btn btn-outline-secondary">{% trans "Cancel" %}</a>
             </div>
           </form>
         </div>

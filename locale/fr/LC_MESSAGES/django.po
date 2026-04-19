@@ -1,0 +1,585 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: psychologue 1.0\n"
+"POT-Creation-Date: 2026-04-19 00:00+0000\n"
+"PO-Revision-Date: 2026-04-19 00:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+msgid "Psychologue"
+msgstr "Psychologue"
+
+msgid "Feed"
+msgstr "Alimentation"
+
+msgid "Dashboard"
+msgstr "Tableau de bord"
+
+msgid "My Posts"
+msgstr "Mes messages"
+
+msgid "Inbox"
+msgstr "Boîte de réception"
+
+msgid "My Requests"
+msgstr "Mes demandes"
+
+msgid "Notifications"
+msgstr "Notifications"
+
+msgid "%(time_ago)s ago"
+msgstr "il y a %(time_ago)s"
+
+msgid "No new notifications"
+msgstr "Aucune nouvelle notification"
+
+msgid "Language selector"
+msgstr "Selection de langue"
+
+msgid "My Profile"
+msgstr "Mon profil"
+
+msgid "Edit Profile"
+msgstr "Modifier le profil"
+
+msgid "Logout"
+msgstr "Déconnexion"
+
+msgid "Login"
+msgstr "Se connecter"
+
+msgid "Get Started"
+msgstr "Commencer"
+
+msgid "Psychologue Platform. All rights reserved."
+msgstr "Plateforme Psychologue. Tous droits réservés."
+
+msgid "Resources and advice from our psychologists"
+msgstr "Ressources et conseils de nos psychologues"
+
+msgid "New Post"
+msgstr "Nouveau message"
+
+msgid "Filter:"
+msgstr "Filtre:"
+
+msgid "All"
+msgstr "Tous"
+
+msgid "Read"
+msgstr "Lire"
+
+msgid "Previous"
+msgstr "Précédent"
+
+msgid "Next"
+msgstr "Suivant"
+
+msgid "No posts yet. Check back soon."
+msgstr "Pas encore de messages. Revenez bientôt."
+
+msgid "%(unread_notif_count)s new"
+msgstr "%(unread_notif_count)s nouveaux"
+
+msgid "About"
+msgstr "À propos"
+
+msgid "Accepting"
+msgstr "Acceptant"
+
+msgid "Accepting Requests"
+msgstr "Accepter les demandes"
+
+msgid "Active"
+msgstr "Actif"
+
+msgid "All categories"
+msgstr "Toutes les catégories"
+
+msgid "All clear"
+msgstr "Tout est clair"
+
+msgid "All requests assigned to you - filter and search."
+msgstr "Toutes les demandes qui vous sont assignées - filtrez et recherchez."
+
+msgid "All statuses"
+msgstr "Tous les statuts"
+
+msgid "Already have an account?"
+msgstr "Vous avez déjà un compte ?"
+
+msgid "An error occurred."
+msgstr "Une erreur s'est produite."
+
+msgid "Appointment scheduled!"
+msgstr "Rendez-vous prévu !"
+
+msgid "Appointments"
+msgstr "Rendez-vous"
+
+msgid "Are you a psychologist?"
+msgstr "Êtes-vous psychologue?"
+
+msgid "Are you a student?"
+msgstr "Êtes-vous un étudiant?"
+
+msgid "Assigned to"
+msgstr "Attribué à"
+
+msgid "Availability"
+msgstr "Disponibilité"
+
+msgid "Back to Feed"
+msgstr "Retour au flux"
+
+msgid "Back to dashboard"
+msgstr "Retour au tableau de bord"
+
+msgid "Bio"
+msgstr "Biographie"
+
+msgid "Browse Feed"
+msgstr "Parcourir le flux"
+
+msgid "Cancel"
+msgstr "Annuler"
+
+msgid "Cancel Request"
+msgstr "Annuler la demande"
+
+msgid "Cancel this appointment request?"
+msgstr "Annuler cette demande de rendez-vous ?"
+
+msgid "Cancel this appointment?"
+msgstr "Annuler ce rendez-vous ?"
+
+msgid "Cancelled"
+msgstr "Annulé"
+
+msgid "Category"
+msgstr "Catégorie"
+
+msgid "Claim & Handle This Request"
+msgstr "Réclamez et traitez cette demande"
+
+msgid "Clear"
+msgstr "Clair"
+
+msgid "Clear all"
+msgstr "Tout effacer"
+
+msgid "Close Request"
+msgstr "Fermer la demande"
+
+msgid "Closed"
+msgstr "Fermé"
+
+msgid "Closure Rate"
+msgstr "Taux de fermeture"
+
+msgid "Confirm"
+msgstr "Confirmer"
+
+msgid "Confirmed"
+msgstr "Confirmé"
+
+msgid "Consultation History"
+msgstr "Historique des consultations"
+
+msgid "Conversation"
+msgstr "Conversation"
+
+msgid "Create"
+msgstr "Créer"
+
+msgid "Create Account"
+msgstr "Créer un compte"
+
+msgid "Create Post"
+msgstr "Créer un message"
+
+msgid "Create your psychologist account"
+msgstr "Créez votre compte psychologue"
+
+msgid "Create your student account"
+msgstr "Créez votre compte étudiant"
+
+msgid "Date"
+msgstr "Date"
+
+msgid "Delete"
+msgstr "Supprimer"
+
+msgid "Delete Post"
+msgstr "Supprimer le message"
+
+msgid "Delete Post?"
+msgstr "Supprimer le message ?"
+
+msgid "Department"
+msgstr "Département"
+
+msgid "Details"
+msgstr "Détails"
+
+msgid "Draft"
+msgstr "Brouillon"
+
+msgid "Edit"
+msgstr "Modifier"
+
+msgid "Edit My Profile"
+msgstr "Modifier mon profil"
+
+msgid "Edit Post"
+msgstr "Modifier le message"
+
+msgid "Email"
+msgstr "E-mail"
+
+msgid "Filter"
+msgstr "Filtre"
+
+msgid "Fri"
+msgstr "Ven"
+
+msgid "In Progress"
+msgstr "En cours"
+
+msgid "Incoming Requests"
+msgstr "Demandes entrantes"
+
+msgid "Keep your profile up to date so psychologists can reach you."
+msgstr ""
+"Gardez votre profil à jour afin que les psychologues puissent vous joindre."
+
+msgid "Last activity"
+msgstr "Dernière activité"
+
+msgid "Loading..."
+msgstr "Chargement..."
+
+msgid "Log in"
+msgstr "Se connecter"
+
+msgid "Login here"
+msgstr "Connectez-vous ici"
+
+msgid "Manage your availability and booked appointments."
+msgstr "Gérez vos disponibilités et vos rendez-vous réservés."
+
+msgid "Mark this request as closed?"
+msgstr "Marquer cette demande comme fermée ?"
+
+msgid "Meeting scheduled successfully!"
+msgstr "Réunion planifiée avec succès !"
+
+msgid "Messages Exchanged"
+msgstr "Messages échangés"
+
+msgid "Mon"
+msgstr "Lun"
+
+msgid "My Appointments"
+msgstr "Mes rendez-vous"
+
+msgid "My Consultation History"
+msgstr "Mon historique de consultation"
+
+msgid "My History"
+msgstr "Mon histoire"
+
+msgid "My Schedule"
+msgstr "Mon emploi du temps"
+
+msgid "N/A"
+msgstr "N / A"
+
+msgid "New Request"
+msgstr "Nouvelle demande"
+
+msgid "New student?"
+msgstr "Nouvel étudiant ?"
+
+msgid "No appointments on this day."
+msgstr "Pas de rendez-vous ce jour-là."
+
+msgid "No closed consultations yet."
+msgstr "Pas encore de consultations fermées."
+
+msgid "No open requests at the moment."
+msgstr "Aucune demande ouverte pour le moment."
+
+msgid "No past appointments yet."
+msgstr "Aucun rendez-vous passé pour l'instant."
+
+msgid "No psychologist assigned"
+msgstr "Aucun psychologue assigné"
+
+msgid "No requests found."
+msgstr "Aucune demande trouvée."
+
+msgid "No requests yet"
+msgstr "Aucune demande pour l'instant"
+
+msgid "No upcoming appointments."
+msgstr "Aucun rendez-vous à venir."
+
+msgid "Not Accepting"
+msgstr "Ne pas accepter"
+
+msgid "Not Available"
+msgstr "Pas disponible"
+
+msgid "Note"
+msgstr "Note"
+
+msgid "Note (optional)"
+msgstr "Remarque (facultatif)"
+
+msgid "Office"
+msgstr "Bureau"
+
+msgid "Office Location"
+msgstr "Emplacement du bureau"
+
+msgid "Once a session is closed it will appear here."
+msgstr "Une fois qu'une session est fermée, elle apparaîtra ici."
+
+msgid "Open"
+msgstr "Ouvrir"
+
+msgid "Open Inbox"
+msgstr "Ouvrir la boîte de réception"
+
+msgid "Opened"
+msgstr "Ouvert"
+
+msgid "Overview"
+msgstr "Aperçu"
+
+msgid "Past & Cancelled"
+msgstr "Passé et annulé"
+
+msgid "Pending"
+msgstr "En attente"
+
+msgid "Phone"
+msgstr "Téléphone"
+
+msgid "Prev"
+msgstr "Précédent"
+
+msgid "Propose Appointment"
+msgstr "Proposer un rendez-vous"
+
+msgid "Psychologist"
+msgstr "Psychologue"
+
+msgid "Psychologist Registration"
+msgstr "Inscription psychologue"
+
+msgid "Published"
+msgstr "Publié"
+
+msgid "Quick Actions"
+msgstr "Actions rapides"
+
+msgid "Read posts and resources shared by psychologists."
+msgstr "Lisez les articles et les ressources partagées par des psychologues."
+
+msgid "Register here"
+msgstr "Inscrivez-vous ici"
+
+msgid "Reply"
+msgstr "Répondre"
+
+msgid "Request Appointment"
+msgstr "Demander un rendez-vous"
+
+msgid "Request Help"
+msgstr "Demander de l'aide"
+
+msgid "Requests by Category"
+msgstr "Demandes par catégorie"
+
+msgid "Requests you handle will appear here."
+msgstr "Les demandes que vous traitez apparaîtront ici."
+
+msgid "Review all your previously closed consultations."
+msgstr "Passez en revue toutes vos consultations précédemment clôturées."
+
+msgid "Review and respond to student help requests."
+msgstr "Examiner et répondre aux demandes d'aide des étudiants."
+
+msgid "Review your past closed consultations."
+msgstr "Passez en revue vos consultations fermées passées."
+
+msgid "Sat"
+msgstr "Assis"
+
+msgid "Save Changes"
+msgstr "Enregistrer les modifications"
+
+msgid "Schedule"
+msgstr "Calendrier"
+
+msgid "Schedule Appointment"
+msgstr "Planifier un rendez-vous"
+
+msgid "Schedule Meeting"
+msgstr "Planifier une réunion"
+
+msgid "Scheduling with"
+msgstr "Planification avec"
+
+msgid "Search"
+msgstr "Recherche"
+
+msgid "Select student"
+msgstr "Sélectionner un étudiant"
+
+msgid "Send Reply"
+msgstr "Envoyer la réponse"
+
+msgid "Send Request"
+msgstr "Envoyer la demande"
+
+msgid "Send Your First Request"
+msgstr "Envoyez votre première demande"
+
+msgid "Send a Request"
+msgstr "Envoyer une demande"
+
+msgid "Send a message to a psychologist about what's on your mind."
+msgstr ""
+"Envoyez un message à un psychologue pour lui faire part de ce que vous "
+"pensez."
+
+msgid "Share resources and advice on the public feed."
+msgstr "Partagez des ressources et des conseils sur le fil public."
+
+msgid "Sign in to your account"
+msgstr "Connectez-vous à votre compte"
+
+msgid "Specializations"
+msgstr "Spécialisations"
+
+msgid "Status"
+msgstr "Statut"
+
+msgid "Student"
+msgstr "Étudiant"
+
+msgid "Student Number"
+msgstr "Numéro d'étudiant"
+
+msgid "Student Registration"
+msgstr "Inscription des étudiants"
+
+msgid "Student requests - open and in progress."
+msgstr "Demandes des étudiants - ouvertes et en cours."
+
+msgid "Submit Request"
+msgstr "Soumettre la demande"
+
+msgid "Sun"
+msgstr "Soleil"
+
+msgid "This action cannot be undone."
+msgstr "Cette action ne peut pas être annulée."
+
+msgid "This request is closed."
+msgstr "Cette demande est close."
+
+msgid "Thu"
+msgstr "Jeu"
+
+msgid "Time"
+msgstr "Temps"
+
+msgid "Time (optional)"
+msgstr "Heure (facultatif)"
+
+msgid "Total Assigned"
+msgstr "Total attribué"
+
+msgid "Track your help requests and conversations with psychologists."
+msgstr ""
+"Suivez vos demandes d'aide et vos conversations avec des psychologues."
+
+msgid "Track your sessions with psychologists"
+msgstr "Suivez vos séances avec des psychologues"
+
+msgid "Try adjusting your filters."
+msgstr "Essayez d'ajuster vos filtres."
+
+msgid "Tue"
+msgstr "Mar"
+
+msgid "Unassigned"
+msgstr "Non attribué"
+
+msgid "Upcoming"
+msgstr "Prochain"
+
+msgid "View"
+msgstr "Voir"
+
+msgid "View History"
+msgstr "Afficher l'historique"
+
+msgid "View your scheduled sessions with a psychologist."
+msgstr "Consultez vos séances programmées avec un psychologue."
+
+msgid "Wed"
+msgstr "Épouser"
+
+msgid "Welcome Back"
+msgstr "Content de te revoir"
+
+msgid ""
+"When something's on your mind, you can reach out to a psychologist here."
+msgstr ""
+"Lorsque quelque chose vous préoccupe, vous pouvez contacter un psychologue "
+"ici."
+
+msgid "Write a Post"
+msgstr "Écrire un message"
+
+msgid "Write your first post"
+msgstr "Écrivez votre premier message"
+
+msgid "Yes, Delete"
+msgstr "Oui, supprimer"
+
+msgid "You haven't written any posts yet."
+msgstr "Vous n'avez pas encore écrit de messages."
+
+msgid "Your closed sessions - read-only archive."
+msgstr "Vos sessions fermées - archive en lecture seule."
+
+msgid "Your message is confidential and will be reviewed by a psychologist."
+msgstr "Votre message est confidentiel et sera examiné par un psychologue."
+
+msgid "Your profile is visible to students looking for help."
+msgstr ""
+"Votre profil est visible pour les étudiants qui recherchent de l'aide."
+
+msgid "available in Sprint 3"
+msgstr "disponible dans Sprint 3"
+
+msgid "clear filters"
+msgstr "effacer les filtres"
+
+msgid "to send a help request to this psychologist."
+msgstr "d'adresser une demande d'aide à ce psychologue."
+
+msgid "with Dr."
+msgstr "avec le Dr."

@@ -1,5 +1,6 @@
 {% extends 'base.html' %}
-{% block title %}My Consultation History – Psychologue{% endblock %}
+{% load i18n %}
+{% block title %}{% trans "My Consultation History" %} - {% trans "Psychologue" %}{% endblock %}
 
 {% block content %}
 <div class="container py-5" style="max-width:800px;">
@@ -7,8 +8,8 @@
   <div class="d-flex align-items-center gap-3 mb-4">
     <span class="icon-box icon-box-green"><i class="bi bi-clock-history"></i></span>
     <div>
-      <h1 class="h4 fw-bold mb-0">My Consultation History</h1>
-      <p class="text-muted small mb-0">Your closed sessions — read-only archive.</p>
+      <h1 class="h4 fw-bold mb-0">{% trans "My Consultation History" %}</h1>
+      <p class="text-muted small mb-0">{% trans "Your closed sessions - read-only archive." %}</p>
     </div>
   </div>
 
@@ -24,26 +25,26 @@
                   <span class="fw-semibold" style="color:var(--text);">{{ req.subject }}</span>
                   <span class="chip chip-muted">{{ req.get_category_display }}</span>
                   <span class="chip" style="background:var(--green-light);color:var(--green);">
-                    <i class="bi bi-check-circle me-1"></i>Closed
+                    <i class="bi bi-check-circle me-1"></i>{% trans "Closed" %}
                   </span>
                 </div>
                 <div class="d-flex flex-wrap gap-3" style="font-size:.8rem;color:#6b7280;">
                   {% if req.psychologist %}
                     <span>
                       <i class="bi bi-person-badge me-1"></i>
-                      Dr. {{ req.psychologist.psychologist_profile.full_name|default:req.psychologist.email }}
+                      {% blocktrans with name=req.psychologist.psychologist_profile.full_name|default:req.psychologist.email %}Dr. {{ name }}{% endblocktrans %}
                     </span>
                   {% else %}
-                    <span class="text-muted"><i class="bi bi-person-dash me-1"></i>No psychologist assigned</span>
+                    <span class="text-muted"><i class="bi bi-person-dash me-1"></i>{% trans "No psychologist assigned" %}</span>
                   {% endif %}
-                  <span><i class="bi bi-chat-dots me-1"></i>{{ req.messages.count }} message{{ req.messages.count|pluralize }}</span>
+                  <span><i class="bi bi-chat-dots me-1"></i>{% blocktrans count count=req.messages.count %}{{ count }} message{% plural %}{{ count }} messages{% endblocktrans %}</span>
                   <span><i class="bi bi-calendar3 me-1"></i>{{ req.updated_at|date:"M j, Y" }}</span>
                 </div>
               </div>
 
               <a href="{% url 'helpdesk:request_detail' req.pk %}"
                  class="btn btn-sm btn-outline-secondary align-self-start">
-                <i class="bi bi-eye me-1"></i>View
+                <i class="bi bi-eye me-1"></i>{% trans "View" %}
               </a>
 
             </div>
@@ -57,15 +58,15 @@
         <span class="icon-box icon-box-muted mx-auto mb-3" style="width:3rem;height:3rem;font-size:1.4rem;">
           <i class="bi bi-archive"></i>
         </span>
-        <p class="fw-semibold mb-1">No closed consultations yet.</p>
-        <p class="text-muted small mb-0">Once a session is closed it will appear here.</p>
+        <p class="fw-semibold mb-1">{% trans "No closed consultations yet." %}</p>
+        <p class="text-muted small mb-0">{% trans "Once a session is closed it will appear here." %}</p>
       </div>
     </div>
   {% endif %}
 
   <div class="mt-4">
     <a href="{% url 'accounts:dashboard' %}" class="text-muted small">
-      <i class="bi bi-arrow-left me-1"></i>Back to dashboard
+      <i class="bi bi-arrow-left me-1"></i>{% trans "Back to dashboard" %}
     </a>
   </div>
 

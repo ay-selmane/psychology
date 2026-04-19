@@ -6,6 +6,7 @@ from django.shortcuts import redirect
 
 urlpatterns = [
     path('admin/', admin.site.urls),
+    path('i18n/', include('django.conf.urls.i18n')),
     path('accounts/', include('accounts.urls', namespace='accounts')),
     path('feed/', include('feed.urls', namespace='feed')),
     path('helpdesk/', include('helpdesk.urls', namespace='helpdesk')),

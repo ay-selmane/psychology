@@ -1,0 +1,578 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: psychologue 1.0\n"
+"POT-Creation-Date: 2026-04-19 00:00+0000\n"
+"PO-Revision-Date: 2026-04-19 00:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+
+msgid "Psychologue"
+msgstr "علم النفس"
+
+msgid "Feed"
+msgstr "يٌطعم"
+
+msgid "Dashboard"
+msgstr "لوحة القيادة"
+
+msgid "My Posts"
+msgstr "مشاركاتي"
+
+msgid "Inbox"
+msgstr "البريد الوارد"
+
+msgid "My Requests"
+msgstr "طلباتي"
+
+msgid "Notifications"
+msgstr "إشعارات"
+
+msgid "%(time_ago)s ago"
+msgstr "منذ %(time_ago)s"
+
+msgid "No new notifications"
+msgstr "لا توجد إشعارات جديدة"
+
+msgid "Language selector"
+msgstr "اختيار اللغة"
+
+msgid "My Profile"
+msgstr "ملفي الشخصي"
+
+msgid "Edit Profile"
+msgstr "تحرير الملف الشخصي"
+
+msgid "Logout"
+msgstr "تسجيل الخروج"
+
+msgid "Login"
+msgstr "تسجيل الدخول"
+
+msgid "Get Started"
+msgstr "ابدأ"
+
+msgid "Psychologue Platform. All rights reserved."
+msgstr "منصة علم النفس. جميع الحقوق محفوظة."
+
+msgid "Resources and advice from our psychologists"
+msgstr "الموارد والمشورة من علماء النفس لدينا"
+
+msgid "New Post"
+msgstr "مشاركة جديدة"
+
+msgid "Filter:"
+msgstr "فلتر:"
+
+msgid "All"
+msgstr "الجميع"
+
+msgid "Read"
+msgstr "يقرأ"
+
+msgid "Previous"
+msgstr "سابق"
+
+msgid "Next"
+msgstr "التالي"
+
+msgid "No posts yet. Check back soon."
+msgstr "لا توجد مشاركات حتى الآن. التحقق مرة أخرى قريبا."
+
+msgid "%(unread_notif_count)s new"
+msgstr "%(unread_notif_count)s جديد"
+
+msgid "About"
+msgstr "عن"
+
+msgid "Accepting"
+msgstr "قبول"
+
+msgid "Accepting Requests"
+msgstr "قبول الطلبات"
+
+msgid "Active"
+msgstr "نشيط"
+
+msgid "All categories"
+msgstr "جميع الفئات"
+
+msgid "All clear"
+msgstr "كل شيء واضح"
+
+msgid "All requests assigned to you - filter and search."
+msgstr "جميع الطلبات المخصصة لك - التصفية والبحث."
+
+msgid "All statuses"
+msgstr "جميع الحالات"
+
+msgid "Already have an account?"
+msgstr "هل لديك حساب بالفعل؟"
+
+msgid "An error occurred."
+msgstr "حدث خطأ."
+
+msgid "Appointment scheduled!"
+msgstr "الموعد المقرر!"
+
+msgid "Appointments"
+msgstr "المواعيد"
+
+msgid "Are you a psychologist?"
+msgstr "هل أنت طبيب نفساني؟"
+
+msgid "Are you a student?"
+msgstr "هل أنت طالب؟"
+
+msgid "Assigned to"
+msgstr "المخصصة ل"
+
+msgid "Availability"
+msgstr "التوفر"
+
+msgid "Back to Feed"
+msgstr "العودة إلى التغذية"
+
+msgid "Back to dashboard"
+msgstr "العودة إلى لوحة القيادة"
+
+msgid "Bio"
+msgstr "السيرة الذاتية"
+
+msgid "Browse Feed"
+msgstr "تصفح الخلاصة"
+
+msgid "Cancel"
+msgstr "يلغي"
+
+msgid "Cancel Request"
+msgstr "إلغاء الطلب"
+
+msgid "Cancel this appointment request?"
+msgstr "هل تريد إلغاء طلب الموعد هذا؟"
+
+msgid "Cancel this appointment?"
+msgstr "إلغاء هذا الموعد؟"
+
+msgid "Cancelled"
+msgstr "تم الإلغاء"
+
+msgid "Category"
+msgstr "فئة"
+
+msgid "Claim & Handle This Request"
+msgstr "المطالبة والتعامل مع هذا الطلب"
+
+msgid "Clear"
+msgstr "واضح"
+
+msgid "Clear all"
+msgstr "مسح الكل"
+
+msgid "Close Request"
+msgstr "إغلاق الطلب"
+
+msgid "Closed"
+msgstr "مغلق"
+
+msgid "Closure Rate"
+msgstr "معدل الإغلاق"
+
+msgid "Confirm"
+msgstr "يتأكد"
+
+msgid "Confirmed"
+msgstr "مؤكد"
+
+msgid "Consultation History"
+msgstr "تاريخ التشاور"
+
+msgid "Conversation"
+msgstr "محادثة"
+
+msgid "Create"
+msgstr "يخلق"
+
+msgid "Create Account"
+msgstr "إنشاء حساب"
+
+msgid "Create Post"
+msgstr "إنشاء مشاركة"
+
+msgid "Create your psychologist account"
+msgstr "أنشئ حسابك النفسي"
+
+msgid "Create your student account"
+msgstr "قم بإنشاء حساب الطالب الخاص بك"
+
+msgid "Date"
+msgstr "تاريخ"
+
+msgid "Delete"
+msgstr "يمسح"
+
+msgid "Delete Post"
+msgstr "حذف المشاركة"
+
+msgid "Delete Post?"
+msgstr "هل تريد حذف المشاركة؟"
+
+msgid "Department"
+msgstr "قسم"
+
+msgid "Details"
+msgstr "تفاصيل"
+
+msgid "Draft"
+msgstr "مسودة"
+
+msgid "Edit"
+msgstr "يحرر"
+
+msgid "Edit My Profile"
+msgstr "تحرير ملفي الشخصي"
+
+msgid "Edit Post"
+msgstr "تحرير المشاركة"
+
+msgid "Email"
+msgstr "بريد إلكتروني"
+
+msgid "Filter"
+msgstr "فلتر"
+
+msgid "Fri"
+msgstr "الجمعة"
+
+msgid "In Progress"
+msgstr "في تَقَدم"
+
+msgid "Incoming Requests"
+msgstr "الطلبات الواردة"
+
+msgid "Keep your profile up to date so psychologists can reach you."
+msgstr "حافظ على تحديث ملفك الشخصي حتى يتمكن علماء النفس من الوصول إليك."
+
+msgid "Last activity"
+msgstr "النشاط الأخير"
+
+msgid "Loading..."
+msgstr "تحميل..."
+
+msgid "Log in"
+msgstr "تسجيل الدخول"
+
+msgid "Login here"
+msgstr "تسجيل الدخول هنا"
+
+msgid "Manage your availability and booked appointments."
+msgstr "إدارة التوفر الخاص بك والمواعيد المحجوزة."
+
+msgid "Mark this request as closed?"
+msgstr "هل تريد وضع علامة على هذا الطلب على أنه مغلق؟"
+
+msgid "Meeting scheduled successfully!"
+msgstr "تمت جدولة الاجتماع بنجاح!"
+
+msgid "Messages Exchanged"
+msgstr "تم تبادل الرسائل"
+
+msgid "Mon"
+msgstr "الاثنين"
+
+msgid "My Appointments"
+msgstr "مواعيدي"
+
+msgid "My Consultation History"
+msgstr "تاريخ التشاور الخاص بي"
+
+msgid "My History"
+msgstr "تاريخي"
+
+msgid "My Schedule"
+msgstr "الجدول الزمني الخاص بي"
+
+msgid "N/A"
+msgstr "لا يوجد"
+
+msgid "New Request"
+msgstr "طلب جديد"
+
+msgid "New student?"
+msgstr "طالب جديد؟"
+
+msgid "No appointments on this day."
+msgstr "لا مواعيد في هذا اليوم."
+
+msgid "No closed consultations yet."
+msgstr "لا توجد مشاورات مغلقة بعد."
+
+msgid "No open requests at the moment."
+msgstr "لا توجد طلبات مفتوحة في الوقت الراهن."
+
+msgid "No past appointments yet."
+msgstr "لا توجد مواعيد سابقة بعد."
+
+msgid "No psychologist assigned"
+msgstr "لم يتم تعيين طبيب نفساني"
+
+msgid "No requests found."
+msgstr "لم يتم العثور على طلبات."
+
+msgid "No requests yet"
+msgstr "لا توجد طلبات حتى الآن"
+
+msgid "No upcoming appointments."
+msgstr "لا مواعيد قادمة."
+
+msgid "Not Accepting"
+msgstr "عدم القبول"
+
+msgid "Not Available"
+msgstr "غير متوفر"
+
+msgid "Note"
+msgstr "ملحوظة"
+
+msgid "Note (optional)"
+msgstr "ملاحظة (اختياري)"
+
+msgid "Office"
+msgstr "مكتب"
+
+msgid "Office Location"
+msgstr "موقع المكتب"
+
+msgid "Once a session is closed it will appear here."
+msgstr "بمجرد إغلاق الجلسة، ستظهر هنا."
+
+msgid "Open"
+msgstr "يفتح"
+
+msgid "Open Inbox"
+msgstr "افتح البريد الوارد"
+
+msgid "Opened"
+msgstr "مفتوح"
+
+msgid "Overview"
+msgstr "ملخص"
+
+msgid "Past & Cancelled"
+msgstr "الماضي والملغى"
+
+msgid "Pending"
+msgstr "قيد الانتظار"
+
+msgid "Phone"
+msgstr "هاتف"
+
+msgid "Prev"
+msgstr "السابق"
+
+msgid "Propose Appointment"
+msgstr "اقتراح موعد"
+
+msgid "Psychologist"
+msgstr "عالم نفسي"
+
+msgid "Psychologist Registration"
+msgstr "تسجيل الأخصائي النفسي"
+
+msgid "Published"
+msgstr "تم النشر"
+
+msgid "Quick Actions"
+msgstr "إجراءات سريعة"
+
+msgid "Read posts and resources shared by psychologists."
+msgstr "اقرأ المشاركات والموارد التي شاركها علماء النفس."
+
+msgid "Register here"
+msgstr "سجل هنا"
+
+msgid "Reply"
+msgstr "رد"
+
+msgid "Request Appointment"
+msgstr "طلب موعد"
+
+msgid "Request Help"
+msgstr "طلب المساعدة"
+
+msgid "Requests by Category"
+msgstr "الطلبات حسب الفئة"
+
+msgid "Requests you handle will appear here."
+msgstr "ستظهر الطلبات التي تتعامل معها هنا."
+
+msgid "Review all your previously closed consultations."
+msgstr "قم بمراجعة جميع استشاراتك المغلقة سابقًا."
+
+msgid "Review and respond to student help requests."
+msgstr "مراجعة طلبات مساعدة الطلاب والرد عليها."
+
+msgid "Review your past closed consultations."
+msgstr "قم بمراجعة مشاوراتك المغلقة السابقة."
+
+msgid "Sat"
+msgstr "قعد"
+
+msgid "Save Changes"
+msgstr "حفظ التغييرات"
+
+msgid "Schedule"
+msgstr "جدول"
+
+msgid "Schedule Appointment"
+msgstr "تحديد موعد"
+
+msgid "Schedule Meeting"
+msgstr "جدولة الاجتماع"
+
+msgid "Scheduling with"
+msgstr "جدولة مع"
+
+msgid "Search"
+msgstr "يبحث"
+
+msgid "Select student"
+msgstr "اختر الطالب"
+
+msgid "Send Reply"
+msgstr "إرسال الرد"
+
+msgid "Send Request"
+msgstr "إرسال الطلب"
+
+msgid "Send Your First Request"
+msgstr "أرسل طلبك الأول"
+
+msgid "Send a Request"
+msgstr "إرسال طلب"
+
+msgid "Send a message to a psychologist about what's on your mind."
+msgstr "أرسل رسالة إلى طبيب نفسي حول ما يدور في ذهنك."
+
+msgid "Share resources and advice on the public feed."
+msgstr "مشاركة الموارد والنصائح حول الخلاصة العامة."
+
+msgid "Sign in to your account"
+msgstr "قم بتسجيل الدخول إلى حسابك"
+
+msgid "Specializations"
+msgstr "التخصصات"
+
+msgid "Status"
+msgstr "حالة"
+
+msgid "Student"
+msgstr "طالب"
+
+msgid "Student Number"
+msgstr "رقم الطالب"
+
+msgid "Student Registration"
+msgstr "تسجيل الطلاب"
+
+msgid "Student requests - open and in progress."
+msgstr "طلبات الطلاب - مفتوحة وقيد التنفيذ."
+
+msgid "Submit Request"
+msgstr "إرسال الطلب"
+
+msgid "Sun"
+msgstr "شمس"
+
+msgid "This action cannot be undone."
+msgstr "لا يمكن التراجع عن هذا الإجراء."
+
+msgid "This request is closed."
+msgstr "تم إغلاق هذا الطلب."
+
+msgid "Thu"
+msgstr "الخميس"
+
+msgid "Time"
+msgstr "وقت"
+
+msgid "Time (optional)"
+msgstr "الوقت (اختياري)"
+
+msgid "Total Assigned"
+msgstr "إجمالي المعينة"
+
+msgid "Track your help requests and conversations with psychologists."
+msgstr "تتبع طلبات المساعدة والمحادثات مع علماء النفس."
+
+msgid "Track your sessions with psychologists"
+msgstr "تتبع جلساتك مع علماء النفس"
+
+msgid "Try adjusting your filters."
+msgstr "حاول تعديل المرشحات الخاصة بك."
+
+msgid "Tue"
+msgstr "الثلاثاء"
+
+msgid "Unassigned"
+msgstr "غير معين"
+
+msgid "Upcoming"
+msgstr "القادمة"
+
+msgid "View"
+msgstr "منظر"
+
+msgid "View History"
+msgstr "عرض التاريخ"
+
+msgid "View your scheduled sessions with a psychologist."
+msgstr "عرض جلساتك المجدولة مع طبيب نفساني."
+
+msgid "Wed"
+msgstr "تزوج"
+
+msgid "Welcome Back"
+msgstr "مرحبًا بعودتك"
+
+msgid ""
+"When something's on your mind, you can reach out to a psychologist here."
+msgstr "عندما يدور في ذهنك شيء ما، يمكنك التواصل مع طبيب نفساني هنا."
+
+msgid "Write a Post"
+msgstr "اكتب مشاركة"
+
+msgid "Write your first post"
+msgstr "اكتب مشاركتك الأولى"
+
+msgid "Yes, Delete"
+msgstr "نعم، احذف"
+
+msgid "You haven't written any posts yet."
+msgstr "لم تكتب أي مشاركات بعد."
+
+msgid "Your closed sessions - read-only archive."
+msgstr "جلساتك المغلقة - أرشيف للقراءة فقط."
+
+msgid "Your message is confidential and will be reviewed by a psychologist."
+msgstr "رسالتك سرية وسيتم مراجعتها من قبل طبيب نفسي."
+
+msgid "Your profile is visible to students looking for help."
+msgstr "ملفك الشخصي مرئي للطلاب الذين يبحثون عن المساعدة."
+
+msgid "available in Sprint 3"
+msgstr "متوفر في سبرينت 3"
+
+msgid "clear filters"
+msgstr "مرشحات واضحة"
+
+msgid "to send a help request to this psychologist."
+msgstr "لإرسال طلب مساعدة إلى هذا الأخصائي النفسي."
+
+msgid "with Dr."
+msgstr "مع د."

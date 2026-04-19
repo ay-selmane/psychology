@@ -1,7 +1,8 @@
 {% extends 'base.html' %}
 {% load crispy_forms_tags %}
+{% load i18n %}
 
-{% block title %}Student Registration — Psychologue{% endblock %}
+{% block title %}{% trans "Student Registration" %} - {% trans "Psychologue" %}{% endblock %}
 
 {% block content %}
 <div class="container py-5">
@@ -11,24 +12,24 @@
         <div class="card-body p-4">
           <div class="text-center mb-4">
             <i class="bi bi-mortarboard-fill" style="font-size:2.5rem;color:var(--accent)"></i>
-            <h2 class="h4 mt-2 mb-0 fw-semibold" style="color:var(--text)">Student Registration</h2>
-            <p class="text-muted small">Create your student account</p>
+            <h2 class="h4 mt-2 mb-0 fw-semibold" style="color:var(--text)">{% trans "Student Registration" %}</h2>
+            <p class="text-muted small">{% trans "Create your student account" %}</p>
           </div>
           <form method="post" novalidate>
             {% csrf_token %}
             {{ form|crispy }}
             <div class="d-grid mt-3">
               <button type="submit" class="btn btn-accent">
-                <i class="bi bi-person-plus me-1"></i> Create Account
+                <i class="bi bi-person-plus me-1"></i> {% trans "Create Account" %}
               </button>
             </div>
           </form>
           <hr class="my-3">
           <p class="text-center text-muted small mb-1">
-            Already have an account? <a href="{% url 'accounts:login' %}" style="color:var(--accent)">Login here</a>
+            {% trans "Already have an account?" %} <a href="{% url 'accounts:login' %}" style="color:var(--accent)">{% trans "Login here" %}</a>
           </p>
           <p class="text-center text-muted small">
-            Are you a psychologist? <a href="{% url 'accounts:register_psychologist' %}" style="color:var(--accent)">Register here</a>
+            {% trans "Are you a psychologist?" %} <a href="{% url 'accounts:register_psychologist' %}" style="color:var(--accent)">{% trans "Register here" %}</a>
           </p>
         </div>
       </div>

@@ -1,5 +1,6 @@
 {% extends 'base.html' %}
-{% block title %}My Appointments — Psychologue{% endblock %}
+{% load i18n %}
+{% block title %}{% trans "My Appointments" %} - {% trans "Psychologue" %}{% endblock %}
 {% block content %}
 <div class="container py-4">
 
@@ -9,13 +10,13 @@
       <i class="bi bi-calendar-check-fill"></i>
     </div>
     <div>
-      <p class="dash-greeting">My Appointments</p>
-      <p class="dash-sub">Track your sessions with psychologists</p>
+      <p class="dash-greeting">{% trans "My Appointments" %}</p>
+      <p class="dash-sub">{% trans "Track your sessions with psychologists" %}</p>
     </div>
   </div>
 
   <!-- Upcoming -->
-  <p class="section-label">Upcoming</p>
+  <p class="section-label">{% trans "Upcoming" %}</p>
 
   {% if upcoming %}
   <div class="row g-3 mb-4">
@@ -39,26 +40,26 @@
               {% endif %}
             </div>
             {% if appt.status == 'pending' %}
-              <span class="chip chip-accent">Pending</span>
+              <span class="chip chip-accent">{% trans "Pending" %}</span>
             {% elif appt.status == 'confirmed' %}
-              <span class="chip chip-green"><i class="bi bi-check-circle-fill me-1"></i>Confirmed</span>
+              <span class="chip chip-green"><i class="bi bi-check-circle-fill me-1"></i>{% trans "Confirmed" %}</span>
             {% endif %}
           </div>
 
           <div class="d-flex flex-column gap-1 mt-2">
             <div class="info-row">
-              <span class="info-label"><i class="bi bi-calendar3 me-1"></i>Date</span>
+              <span class="info-label"><i class="bi bi-calendar3 me-1"></i>{% trans "Date" %}</span>
               <span class="info-value">{{ appt.date|date:"l, M d, Y" }}</span>
             </div>
             {% if appt.time %}
             <div class="info-row">
-              <span class="info-label"><i class="bi bi-clock me-1"></i>Time</span>
+              <span class="info-label"><i class="bi bi-clock me-1"></i>{% trans "Time" %}</span>
               <span class="info-value">{{ appt.time|time:"H:i" }}</span>
             </div>
             {% endif %}
             {% if appt.note %}
             <div class="info-row">
-              <span class="info-label"><i class="bi bi-sticky me-1"></i>Note</span>
+              <span class="info-label"><i class="bi bi-sticky me-1"></i>{% trans "Note" %}</span>
               <span class="info-value">{{ appt.note }}</span>
             </div>
             {% endif %}
@@ -68,8 +69,8 @@
           <form method="post" action="{% url 'appointments:cancel' appt.pk %}" class="mt-3">
             {% csrf_token %}
             <button type="submit" class="btn btn-sm btn-outline-danger"
-                    onclick="return confirm('Cancel this appointment request?')">
-              <i class="bi bi-x-circle me-1"></i>Cancel Request
+                    onclick="return confirm('{% trans "Cancel this appointment request?" %}')">
+              <i class="bi bi-x-circle me-1"></i>{% trans "Cancel Request" %}
             </button>
           </form>
           {% endif %}
@@ -82,13 +83,13 @@
   <div class="card mb-4">
     <div class="card-body text-center py-4 text-muted">
       <i class="bi bi-calendar-x fs-2 d-block mb-2"></i>
-      No upcoming appointments.
+      {% trans "No upcoming appointments." %}
     </div>
   </div>
   {% endif %}
 
   <!-- Past -->
-  <p class="section-label">Past &amp; Cancelled</p>
+  <p class="section-label">{% trans "Past & Cancelled" %}</p>
 
   {% if past %}
   <div class="card">
@@ -109,9 +110,9 @@
             </p>
           </div>
           {% if appt.status == 'confirmed' %}
-            <span class="chip chip-green">Confirmed</span>
+            <span class="chip chip-green">{% trans "Confirmed" %}</span>
           {% elif appt.status == 'cancelled' %}
-            <span class="chip chip-muted">Cancelled</span>
+            <span class="chip chip-muted">{% trans "Cancelled" %}</span>
           {% else %}
             <span class="chip chip-accent">{{ appt.get_status_display }}</span>
           {% endif %}
@@ -123,7 +124,7 @@
   {% else %}
   <div class="card">
     <div class="card-body text-center py-4 text-muted">
-      No past appointments yet.
+      {% trans "No past appointments yet." %}
     </div>
   </div>
   {% endif %}
